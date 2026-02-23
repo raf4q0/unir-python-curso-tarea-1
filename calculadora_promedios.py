@@ -1,6 +1,7 @@
 def ingresar_calificaciones():
     """
     Permite al usuario ingresar nombres de materias y sus calificaciones.
+    Después de cada materia, pregunta si desea continuar o ver el resumen.
 
     Retorna:
         tuple: (lista_materias, lista_calificaciones)
@@ -11,8 +12,7 @@ def ingresar_calificaciones():
     print("=" * 50)
     print("CALCULADORA DE PROMEDIOS ESCOLARES")
     print("=" * 50)
-    print("Ingrese las materias y sus calificaciones (0-10)")
-    print("Escriba 'salir' cuando termine\n")
+    print("Ingrese las materias y sus calificaciones (0-10)\n")
 
     while True:
         # Solicitar nombre de la materia
@@ -26,19 +26,33 @@ def ingresar_calificaciones():
             continue
 
         # Solicitar y validar calificación
-        while True:
+        calificacion_valida = False
+        while not calificacion_valida:
             try:
                 calificacion = float(input(f"Calificación para {materia} (0-10): "))
 
                 if 0 <= calificacion <= 10:
                     materias.append(materia)
                     calificaciones.append(calificacion)
-                    print(f"✓ {materia}: {calificacion} registrada\n")
-                    break
+                    print(f"✓ {materia}: {calificacion} registrada")
+                    calificacion_valida = True
                 else:
                     print("Error: La calificación debe estar entre 0 y 10.\n")
             except ValueError:
                 print("Error: Por favor ingrese un número válido.\n")
+
+        # Preguntar si desea continuar (solo si hay al menos una materia)
+        if len(materias) > 0:
+            continuar = True
+            while continuar:
+                opcion = input("\n¿Desea agregar otra materia? (s/n): ").strip().lower()
+                if opcion in ["s", "si", "sí"]:
+                    print()
+                    continuar = False
+                elif opcion in ["n", "no"]:
+                    return materias, calificaciones
+                else:
+                    print("Error: Por favor ingrese 's' o 'n'.\n")
 
     return materias, calificaciones
 

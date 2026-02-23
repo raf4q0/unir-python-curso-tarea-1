@@ -46,12 +46,16 @@ Cuando inicie el programa, verá una pantalla de bienvenida. Luego deberá:
    Calificación para Matemáticas (0-10): 8.5
    ```
 
-3. **Repetir para cada materia** que desee agregar
+3. **Decidir si continuar o ver el resumen**
    ```
    ✓ Matemáticas: 8.5 registrada
+   
+   ¿Desea agregar otra materia? (s/n): s
    ```
+   - Escriba **'s'** o **'si'** para agregar otra materia
+   - Escriba **'n'** o **'no'** para ver el resumen y finalizar
 
-4. **Escribir 'salir' cuando termine**
+4. **Alternativa: Escribir 'salir'**
    ```
    Nombre de la materia (o 'salir' para terminar): salir
    ```
@@ -63,21 +67,24 @@ Cuando inicie el programa, verá una pantalla de bienvenida. Luego deberá:
 CALCULADORA DE PROMEDIOS ESCOLARES
 ==================================================
 Ingrese las materias y sus calificaciones (0-10)
-Escriba 'salir' cuando termine
 
 Nombre de la materia (o 'salir' para terminar): Matemáticas
 Calificación para Matemáticas (0-10): 8.5
 ✓ Matemáticas: 8.5 registrada
 
+¿Desea agregar otra materia? (s/n): s
+
 Nombre de la materia (o 'salir' para terminar): Español
 Calificación para Español (0-10): 7.2
 ✓ Español: 7.2 registrada
+
+¿Desea agregar otra materia? (s/n): s
 
 Nombre de la materia (o 'salir' para terminar): Inglés
 Calificación para Inglés (0-10): 9.0
 ✓ Inglés: 9.0 registrada
 
-Nombre de la materia (o 'salir' para terminar): salir
+¿Desea agregar otra materia? (s/n): n
 ```
 
 ## Resumen de resultados
